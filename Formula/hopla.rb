@@ -1,8 +1,8 @@
 class Hopla < Formula
   desc "Personal task tracker driven by coding agents through an MCP server"
   homepage "https://github.com/kilianbraquin/hopla"
-  url "https://github.com/kilianbraquin/hopla/releases/download/v1.0.0/hopla-1.0.0.tar.gz"
-  sha256 "bc2f37240602115cb11b18aa4ac5470a8183b7c6c30f1b47dcc6b3548855ea7a"
+  url "https://github.com/kilianbraquin/hopla/releases/download/v1.1.0/hopla-1.1.0.tar.gz"
+  sha256 "d0db9ca5e7f875f2444e4885f1ae974c402f67bc5a368e23f0f916393fb189dc"
   license "MIT"
 
   depends_on :macos
@@ -33,8 +33,7 @@ class Hopla < Formula
       Declare its MCP server to Claude Code:
         claude mcp add --transport http --scope user hopla http://127.0.0.1:2282/mcp
 
-      The GitHub integration needs the gh CLI where the service looks for it:
-        brew install gh
+      The GitHub integration needs the gh CLI, signed in, in the PATH of your login shell.
 
       The database is ~/Library/Application Support/Hopla/hopla.db.
       Logs are located at #{var}/log/hopla.log and #{var}/log/hopla.err.log.
@@ -44,7 +43,8 @@ class Hopla < Formula
   service do
     run opt_bin/"hopla"
     keep_alive true
-    # The GitHub integration looks for the gh CLI in the PATH of the service.
+    # The GitHub integration looks for the gh CLI in the PATH of the service before the one of
+    # the login shell.
     environment_variables PATH: std_service_path_env
     log_path var/"log/hopla.log"
     error_log_path var/"log/hopla.err.log"
