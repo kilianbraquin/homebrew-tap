@@ -1,8 +1,8 @@
 class Hopla < Formula
   desc "Personal task tracker driven by coding agents through an MCP server"
   homepage "https://github.com/kilianbraquin/hopla"
-  url "https://github.com/kilianbraquin/hopla/releases/download/v1.13.0/hopla-1.13.0.tar.gz"
-  sha256 "7588590d8d8dfe9d94a8f1609cc19dafba93326ddf8f118146e7c68da42404a8"
+  url "https://github.com/kilianbraquin/hopla/releases/download/v1.14.0/hopla-1.14.0.tar.gz"
+  sha256 "0d11af243963aabbe686dd0e44569dd411319d5a8df00e44e482f92da21d4b95"
   license "MIT"
 
   depends_on :macos
