@@ -29,14 +29,6 @@ class Hopla < Formula
 
       Open it in a browser:
         hopla open
-
-      Declare its MCP server to Claude Code:
-        claude mcp add --transport http --scope user hopla http://127.0.0.1:2282/mcp
-
-      The GitHub integration needs the gh CLI, signed in, in the PATH of your login shell.
-
-      The database is ~/Library/Application Support/Hopla/hopla.db.
-      Logs are located at #{var}/log/hopla.log and #{var}/log/hopla.err.log.
     EOS
   end
 
